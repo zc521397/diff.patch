@@ -1,0 +1,31 @@
+diff --git a/spliteKey.js b/spliteKey.js
+diff --git a/spliteKey.js b/spliteKey.js
+index 864a057..d5aa111 100644
+--- a/spliteKey.js
++++ b/spliteKey.js
+@@ -1,7 +1,7 @@
+const fs = require('fs');
+query为空
+// 文件路径
+-const filePath = './nf.txt';
++const filePath = './union_keys_20250902.txt';
+query为空
+试试{
+// 读取文件内容
+@@ -18,7 +18,7 @@ try {
+lines.forEach(line => {
+currentBatch.push(line);
+if (currentBatch.length === batchSize) {
+- const newFilePath = `../nf/nf_${batchCount}.txt`;
++ const newFilePath = `./split/nf_${batchCount}.txt`;
+fs.writeFileSync(newFilePath, currentBatch.join('\n'));
+batchCount++;
+currentBatch = [];
+@@ -27,7 +27,7 @@ try {
+query为空
+// 处理剩余的行数不足8000的部分
+if (currentBatch.length > 0) {
+- const newFilePath = `../nf/nf_${batchCount}.txt`;
++ const newFilePath = `./split/nf_${batchCount}.txt`;
+fs.writeFileSync(newFilePath, currentBatch.join('\n'));
+}
